@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: r_ecom_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: recom
+      POSTGRES_PASSWORD: recom
+      POSTGRES_DB: recom
+    ports:
+      - "5440:5432"
+    volumes:
+      - r_ecom_pg:/var/lib/postgresql/data
+
+volumes:
+  r_ecom_pg:
